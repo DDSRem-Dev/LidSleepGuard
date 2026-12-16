@@ -8,6 +8,14 @@ Close your MacBook while it is plugged in, then disconnect the charger. Some rem
 
 **[Download the latest release](https://github.com/DDSRem-Dev/LidSleepGuard/releases/latest)** · [Install](#install) · [Test safely](#test-safely) · [Uninstall](#uninstall)
 
+## Fixing missed sleep with UU Remote
+
+LidSleepGuard can fix a sleep issue seen with **NetEase UU Remote (UU 远程)** when its keep-awake option is set to **Only when using the power adapter**. If you **close the lid first, then unplug the charger**, your MacBook may stay awake on battery even after UU Remote allows sleep again. This can drain the battery and cause heat buildup while the lid is closed.
+
+You can keep your existing UU Remote settings. Eight seconds after you unplug, LidSleepGuard checks whether the Mac has already slept. If the lid is still closed, the Mac is running on battery, and macOS permits sleep, it can send one sleep request. Opening the lid or reconnecting power cancels the pending request.
+
+If `pmset -g` continues to show `SleepDisabled 1` on battery, check UU Remote’s keep-awake setting and any other apps that manage sleep. LidSleepGuard leaves that system setting unchanged. [Test the behavior on a desk](#test-safely) before putting your MacBook in a bag.
+
 ## Behavior
 
 | Lid | Power | What the helper does |
